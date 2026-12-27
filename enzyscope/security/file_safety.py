@@ -16,7 +16,7 @@ def sanitize_filename(filename: str) -> str:
     Strips directory traversals and dangerous characters from uploaded filenames.
     Returns a safe alphanumeric filename with simple extension.
     """
-    clean_name = os.path.basename(filename)
+    clean_name = os.path.basename(filename.replace("\\", "/"))
     clean_name = re.sub(r"[^\w\.\-]", "_", clean_name)
     if clean_name.startswith("."):
         clean_name = f"upload_{clean_name}"
